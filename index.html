@@ -1,0 +1,2139 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fibonacci Benchmark — Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'page-bg': '#E9F2FC',
+        'frame-dark': '#1D202A',
+        'on-frame-dark': '#FFFFFF',
+        'frame-dark-muted': '#9CA3AF',
+        'pill-blue': '#C2E2FF',
+        'on-pill-blue': '#0E294B',
+        'pastel-blue': '#E6F2FF',
+        'on-pastel-blue': '#132944',
+        'pastel-lavender': '#ECE7FF',
+        'on-pastel-lavender': '#201A3D',
+        'pastel-mint': '#DCF5E8',
+        'on-pastel-mint': '#113322',
+        'pastel-cream': '#FEF3D6',
+        'on-pastel-cream': '#382C10',
+        'series-iterative': '#7C6CE6',
+        'series-recursive': '#166534',
+        'series-tourism': '#D99B26',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#0058BE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2170E4',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#495E8A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6CCFF',
+        'light-on-secondary-container': '#405682',
+        'light-tertiary': '#924700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B75B00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8D9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5FA',
+        'light-surface-container': '#ECEDF7',
+        'light-surface-container-high': '#E6E7F2',
+        'light-surface-container-highest': '#E1E2EC',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#4F5666',
+        'light-outline': '#727785',
+        'light-outline-variant': '#E2E6F0',
+        'light-inverse-surface': '#2E3038',
+        'light-inverse-on-surface': '#EFF0FA',
+        'light-inverse-primary': '#ADC6FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ADC6FF',
+        'dark-on-primary': '#002E6A',
+        'dark-primary-container': '#4D8EFF',
+        'dark-on-primary-container': '#001C46',
+        'dark-secondary': '#B1C6F9',
+        'dark-on-secondary': '#182F59',
+        'dark-secondary-container': '#304671',
+        'dark-on-secondary-container': '#9FB5E7',
+        'dark-tertiary': '#FFB786',
+        'dark-on-tertiary': '#502400',
+        'dark-tertiary-container': '#DF7412',
+        'dark-on-tertiary-container': '#351600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10131A',
+        'dark-on-background': '#E1E2EC',
+        'dark-surface': '#10131A',
+        'dark-surface-dim': '#10131A',
+        'dark-surface-bright': '#363941',
+        'dark-surface-container-lowest': '#0B0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D2027',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E1E2EC',
+        'dark-surface-variant': '#424754',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424754',
+        'dark-inverse-surface': '#E1E2EC',
+        'dark-inverse-on-surface': '#2E3038',
+        'dark-inverse-primary': '#005AC2',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .soft-shadow {
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
+    }
+    .tooltip-shadow {
+      box-shadow: 0 8px 20px rgba(29, 32, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-light-on-surface font-body min-h-[1024px] p-4 lg:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Outer Dark Rounded Frame (Full Width, No Sidebar) -->
+  <div class="max-w-[1392px] mx-auto bg-frame-dark rounded-2xl p-3 soft-shadow">
+
+    <!-- Main White Rounded Panel -->
+    <main class="w-full bg-light-surface-container-lowest rounded-2xl p-6 lg:p-8 flex flex-col gap-6">
+
+      <!-- 1. Header -->
+      <header class="flex items-center gap-4">
+        <!-- Cream Rounded Logo Tile -->
+        <div aria-hidden="true" class="w-11 h-11 rounded-md bg-pastel-cream text-on-pastel-cream flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"></rect>
+            <path d="M9 15C9 11.6863 11.6863 9 15 9M9 15C9 16.6569 10.3431 18 12 18C13.6569 18 15 16.6569 15 15V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Benchmark Fibonacci</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Iteratif vs Rekursif</p>
+        </div>
+      </header>
+
+      <!-- Top Row: Run Benchmark (4 cols) + Three Pastel Stat Cards (8 cols) -->
+      <section aria-label="Kontrol Benchmark dan Ringkasan Metrik" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- 2. Top Row Left: Light Blue Card "Jalankan Benchmark" -->
+        <article data-component-id="card-action-blue" data-component-type="card" data-component-variant="action" class="lg:col-span-4 rounded-xl bg-pastel-blue text-on-pastel-blue p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-on-pastel-blue" data-design-text-token="title-md">Jalankan Benchmark</h2>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-lowest text-on-pastel-blue">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">timer</span>
+              </span>
+            </div>
+
+            <!-- Segmented Control -->
+            <div role="group" aria-label="Pilihan algoritma" class="grid grid-cols-3 gap-1 rounded-full bg-light-surface-container-lowest p-1">
+              <button type="button" data-mode="iterative" class="algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Iteratif</span>
+              </button>
+              <button id="algo-recursive-btn" type="button" data-mode="recursive" class="algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Rekursif</span>
+              </button>
+              <button id="algo-both-btn" type="button" data-mode="both" aria-pressed="true" class="algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md bg-frame-dark text-on-frame-dark transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Keduanya</span>
+              </button>
+            </div>
+
+            <!-- Number Input "Ukuran input (n)" -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-pastel-blue" data-design-text-token="label-md">Ukuran input (n)</span>
+              <input id="input-n" type="number" value="30" min="1" max="500" aria-describedby="input-n-hint" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <span id="input-n-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Rekursif dibatasi hingga n ≤ 40; iteratif sampai 500</span>
+            </label>
+
+            <!-- Preset Chips -->
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Pilihan cepat ukuran input">
+              <button type="button" data-preset="1" class="preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">1</span>
+              </button>
+              <button type="button" data-preset="5" class="preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">5</span>
+              </button>
+              <button type="button" data-preset="10" class="preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">10</span>
+              </button>
+              <button type="button" data-preset="20" class="preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">20</span>
+              </button>
+              <button type="button" data-preset="30" aria-pressed="true" class="preset-chip rounded-full bg-frame-dark text-on-frame-dark px-3 py-1 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">30</span>
+              </button>
+              <button type="button" data-preset="40" class="preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">40</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Light Blue Pill Button "Jalankan" -->
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <span id="run-status-text" class="hidden font-label text-label-md text-on-pastel-blue" aria-live="polite">Menjalankan...</span>
+            <button id="run-benchmark-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-pill-blue text-on-pill-blue px-7 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span id="run-spinner" class="hidden w-3.5 h-3.5 border-2 border-on-pill-blue border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+              <span id="run-btn-label" data-design-text-token="label-lg">Jalankan</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Top Row Right: Three Pastel Stat Cards -->
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+
+          <!-- Lavender Card: Iteratif -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-pastel-lavender text-on-pastel-lavender p-6 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-label text-label-md text-on-pastel-lavender" data-design-text-token="label-md">Iteratif</p>
+                <h3 id="stat-iterative-time" aria-live="polite" class="font-headline text-headline-md whitespace-nowrap tabular-nums mt-2 text-on-pastel-lavender" data-design-text-token="display-lg">—</h3>
+              </div>
+              <button type="button" aria-label="Opsi kartu iteratif" class="w-8 h-8 rounded-full flex items-center justify-center text-on-pastel-lavender hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </header>
+
+            <div class="flex items-end justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-lowest text-on-pastel-lavender">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </span>
+              <span class="font-mono text-mono-md text-on-pastel-lavender bg-light-surface-container-lowest px-3 py-1 rounded-full" data-design-text-token="mono-md">O(n)</span>
+            </div>
+          </article>
+
+          <!-- Mint Card: Rekursif -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-pastel-mint text-on-pastel-mint p-6 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-label text-label-md text-on-pastel-mint" data-design-text-token="label-md">Rekursif</p>
+                <h3 id="stat-recursive-time" aria-live="polite" class="font-headline text-headline-md whitespace-nowrap tabular-nums mt-2 text-on-pastel-mint" data-design-text-token="display-lg">—</h3>
+              </div>
+              <button type="button" aria-label="Opsi kartu rekursif" class="w-8 h-8 rounded-full flex items-center justify-center text-on-pastel-mint hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </header>
+
+            <div class="flex items-end justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-lowest text-on-pastel-mint">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_tree</span>
+              </span>
+              <span class="font-mono text-mono-md text-on-pastel-mint bg-light-surface-container-lowest px-3 py-1 rounded-full" data-design-text-token="mono-md">O(2ⁿ)</span>
+            </div>
+          </article>
+
+          <!-- Cream Card: Selisih kecepatan -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-pastel-cream text-on-pastel-cream p-6 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-label text-label-md text-on-pastel-cream" data-design-text-token="label-md">Selisih kecepatan</p>
+                <h3 id="stat-speed-gap" aria-live="polite" class="font-headline text-headline-md whitespace-nowrap tabular-nums mt-2 text-on-pastel-cream" data-design-text-token="display-lg">—</h3>
+              </div>
+              <button type="button" aria-label="Opsi kartu selisih kecepatan" class="w-8 h-8 rounded-full flex items-center justify-center text-on-pastel-cream hover:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_vert</span>
+              </button>
+            </header>
+
+            <div class="flex items-end justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-lowest text-on-pastel-cream">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">compare_arrows</span>
+              </span>
+              <span id="stat-speed-badge" class="hidden font-label text-label-md text-light-error bg-light-error-container px-3 py-1 rounded-full" data-design-text-token="label-md">Rekursif lebih lambat</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. Middle Row: TWO Large Chart Cards Side by Side -->
+      <section aria-label="Grafik Performa dan Distribusi Destinasi Wisata" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Card A: Kurva Waktu Eksekusi -->
+        <article class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kurva Waktu Eksekusi</h2>
+              <div class="flex items-center gap-4 mt-1.5">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2170E4] inline-block"></span>
+                  Iteratif
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-series-recursive inline-block"></span>
+                  Rekursif
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  <span class="w-4 border-t-2 border-dashed border-light-outline inline-block"></span>
+                  O(n) &amp; O(2ⁿ)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart A SVG Container -->
+              <div id="runtime-chart-wrap" class="relative w-full pt-2">
+              <!-- Hover Tooltip Bubble -->
+              <div id="runtime-tooltip" class="absolute z-10 pointer-events-none bg-frame-dark text-on-frame-dark rounded-full px-3.5 py-1.5 font-label text-label-md tabular-nums tooltip-shadow transition-[left,top] duration-state-change ease-state-change motion-reduce:transition-none" style="left: 56%; top: 28%; display: none;">
+                <span data-design-text-token="label-md">—</span>
+              </div>
+
+            <svg id="runtime-chart" viewBox="0 0 600 240" class="w-full h-auto overflow-visible" role="img" aria-label="Kurva perbandingan waktu eksekusi antara Fibonacci Iteratif dan Rekursif">
+              <defs>
+                <clipPath id="runtime-plot-clip">
+                  <rect x="48" y="24" width="536" height="184"></rect>
+                </clipPath>
+              </defs>
+
+              <!-- Horizontal Grid Lines -->
+              <g id="runtime-grid" stroke="#E2E6F0" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="48" y1="24" x2="584" y2="24"></line>
+                <line x1="48" y1="74" x2="584" y2="74"></line>
+                <line x1="48" y1="124" x2="584" y2="124"></line>
+                <line x1="48" y1="174" x2="584" y2="174"></line>
+                <line x1="48" y1="208" x2="584" y2="208" stroke-dasharray="0"></line>
+              </g>
+
+              <!-- Y Axis Labels (Time ms) -->
+              <g id="runtime-y-labels" fill="#4F5666" font-family="Instrument Sans, sans-serif" font-size="11" text-anchor="end">
+                <text x="40" y="28">1200 ms</text>
+                <text x="40" y="78">800 ms</text>
+                <text x="40" y="128">400 ms</text>
+                <text x="40" y="178">100 ms</text>
+                <text x="40" y="212">0 ms</text>
+              </g>
+
+              <!-- X Axis Labels (n) -->
+              <g id="runtime-x-labels" fill="#4F5666" font-family="Instrument Sans, sans-serif" font-size="11" text-anchor="middle">
+                <text x="56" y="228">1</text>
+                <text x="186" y="228">10</text>
+                <text x="316" y="228">20</text>
+                <text x="446" y="228">30</text>
+                <text x="576" y="228">40</text>
+              </g>
+
+              <!-- Theoretical Dashed Curves -->
+              <path id="curve-theo-on" clip-path="url(#runtime-plot-clip)" d="M 56 206 L 576 196" fill="none" stroke="#8C909F" stroke-width="1.5" stroke-dasharray="5 5"></path>
+              <text id="curve-theo-on-label" x="548" y="188" fill="#4F5666" font-family="Source Code Pro, monospace" font-size="11">O(n)</text>
+
+              <path id="curve-theo-o2n" clip-path="url(#runtime-plot-clip)" d="M 56 207 C 260 207, 390 198, 446 146 C 500 96, 540 52, 576 22" fill="none" stroke="#727785" stroke-width="1.5" stroke-dasharray="5 5"></path>
+              <text id="curve-theo-o2n-label" x="534" y="34" fill="#4F5666" font-family="Source Code Pro, monospace" font-size="11">O(2ⁿ)</text>
+
+              <!-- Iterative Smooth Line (Blue #2170E4) -->
+              <path id="curve-iterative" d="M 56 206 C 180 205, 340 203, 576 200" fill="none" stroke="#2170E4" stroke-width="3" stroke-linecap="round"></path>
+
+              <!-- Recursive Smooth Line (Dark Green) -->
+              <path id="curve-recursive" d="M 56 207 C 270 207, 385 202, 446 154 C 505 108, 542 64, 576 28" fill="none" stroke="#166534" stroke-width="3.2" stroke-linecap="round"></path>
+
+              <!-- Point Markers -->
+              <g id="curve-iterative-points"></g>
+              <g id="curve-recursive-points"></g>
+
+                <!-- Active Highlight Point -->
+                <g id="runtime-highlight" style="display:none">
+                  <line id="runtime-highlight-line" x1="446" y1="24" x2="446" y2="208" stroke="#E2E6F0" stroke-width="1.5"></line>
+                  <circle id="runtime-highlight-rec" cx="446" cy="154" r="6" fill="#166534" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <circle id="runtime-highlight-iter" cx="446" cy="202" r="5" fill="#2170E4" stroke="#FFFFFF" stroke-width="2"></circle>
+                </g>
+                <text id="runtime-empty-hint" x="316" y="122" text-anchor="middle" fill="#727785" font-family="Instrument Sans, sans-serif" font-size="13">Pilih n lalu klik Jalankan untuk melihat kurva</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Card B: Kurva Fibonacci vs Distribusi Destinasi Wisata -->
+        <article class="lg:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Fibonacci vs Distribusi Destinasi Wisata</h2>
+              <div class="flex items-center gap-4 mt-1.5">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-series-recursive inline-block"></span>
+                  Fibonacci (1,2,3,5,8; dinormalisasi)
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  <span class="w-2.5 h-2.5 rounded-full bg-series-tourism inline-block"></span>
+                  Jumlah destinasi per kota (dinormalisasi)
+                </span>
+              </div>
+            </div>
+
+            <!-- Category Dropdown -->
+            <label class="inline-flex items-center gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kategori</span>
+              <select id="tourism-category" aria-label="Kategori wisata dataset Kaggle" class="rounded-full bg-light-surface-container-low border border-light-outline-variant py-1.5 pl-3.5 pr-8 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="budaya" selected>Budaya (117)</option>
+                <option value="taman">Taman Hiburan (135)</option>
+                <option value="cagar">Cagar Alam (106)</option>
+                <option value="bahari">Bahari (47)</option>
+                <option value="belanja">Pusat Perbelanjaan (15)</option>
+                <option value="ibadah">Tempat Ibadah (17)</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Chart B SVG Container -->
+          <div class="relative w-full pt-2">
+            <svg id="tourism-chart" viewBox="0 0 600 226" class="w-full h-auto overflow-visible" role="img" aria-label="Perbandingan bentuk kurva Fibonacci ternormalisasi dengan jumlah destinasi wisata per kota dari dataset Kaggle Indonesia Tourism Destination">
+              <defs>
+                <linearGradient id="mintAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DCF5E8" stop-opacity="0.85"></stop>
+                  <stop offset="100%" stop-color="#DCF5E8" stop-opacity="0.08"></stop>
+                </linearGradient>
+                <linearGradient id="creamAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FEF3D6" stop-opacity="0.9"></stop>
+                  <stop offset="100%" stop-color="#FEF3D6" stop-opacity="0.1"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Grid Lines -->
+              <g stroke="#E2E6F0" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="40" y1="20" x2="584" y2="20"></line>
+                <line x1="40" y1="64" x2="584" y2="64"></line>
+                <line x1="40" y1="108" x2="584" y2="108"></line>
+                <line x1="40" y1="152" x2="584" y2="152"></line>
+                <line x1="40" y1="196" x2="584" y2="196" stroke-dasharray="0"></line>
+              </g>
+
+              <!-- Y Axis Labels (Index 0-100, normalisasi per seri) -->
+              <g fill="#4F5666" font-family="Instrument Sans, sans-serif" font-size="11" text-anchor="end">
+                <text x="32" y="24">100</text>
+                <text x="32" y="68">75</text>
+                <text x="32" y="112">50</text>
+                <text x="32" y="156">25</text>
+                <text x="32" y="200">0</text>
+              </g>
+
+              <!-- X Axis Labels (5 kota dataset Kaggle) -->
+              <g fill="#4F5666" font-family="Instrument Sans, sans-serif" font-size="11" text-anchor="middle">
+                <text x="48" y="216">Jakarta</text>
+                <text x="180" y="216">Yogyakarta</text>
+                <text x="312" y="216">Bandung</text>
+                <text x="444" y="216">Semarang</text>
+                <text x="576" y="216">Surabaya</text>
+              </g>
+
+              <!-- Tourism (dataset) Area & Line (Cream-Yellow) -->
+              <path id="tourism-area" d="M 48.00 20.00 C 114.00 20.00, 114.00 31.00, 180.00 31.00 C 246.00 31.00, 246.00 75.00, 312.00 75.00 C 378.00 75.00, 378.00 113.50, 444.00 113.50 C 510.00 113.50, 510.00 97.00, 576.00 97.00 L 576 196 L 48 196 Z" fill="url(#creamAreaGrad)"></path>
+              <path id="tourism-line" d="M 48.00 20.00 C 114.00 20.00, 114.00 31.00, 180.00 31.00 C 246.00 31.00, 246.00 75.00, 312.00 75.00 C 378.00 75.00, 378.00 113.50, 444.00 113.50 C 510.00 113.50, 510.00 97.00, 576.00 97.00" fill="none" stroke="#D99B26" stroke-width="3" stroke-linecap="round"></path>
+
+              <!-- Fibonacci reference Area & Line (Mint) -->
+              <path id="fib-area" d="M 48.00 174.00 C 114.00 174.00, 114.00 152.00, 180.00 152.00 C 246.00 152.00, 246.00 130.00, 312.00 130.00 C 378.00 130.00, 378.00 86.00, 444.00 86.00 C 510.00 86.00, 510.00 20.00, 576.00 20.00 L 576 196 L 48 196 Z" fill="url(#mintAreaGrad)"></path>
+              <path id="fib-line" d="M 48.00 174.00 C 114.00 174.00, 114.00 152.00, 180.00 152.00 C 246.00 152.00, 246.00 130.00, 312.00 130.00 C 378.00 130.00, 378.00 86.00, 444.00 86.00 C 510.00 86.00, 510.00 20.00, 576.00 20.00" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round"></path>
+
+              <!-- Peak marker -->
+              <circle cx="48" cy="20" r="4.5" fill="#D99B26" stroke="#FFFFFF" stroke-width="2"></circle>
+              <circle cx="48" cy="20" r="4.5" fill="#D99B26" stroke="#FFFFFF" stroke-width="2" style="display:none"></circle>
+            </svg>
+          </div>
+
+          <p id="tourism-note" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Sumber: Kaggle <span class="font-medium">Indonesia Tourism Destination</span> (aprabowo, <code>tourism_with_id.csv</code>, 437 destinasi, 5 kota). Nilai dinormalisasi per kategori; Fibonacci = 1,2,3,5,8.
+          </p>
+        </article>
+
+      </section>
+
+      <!-- Bottom Row: Full Width Comparison Table -->
+      <section aria-label="Tabel Perbandingan" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- 5. Bottom Row: "Tabel Perbandingan" Card -->
+        <article class="lg:col-span-12 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4 h-full">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tabel Perbandingan</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="clear-table-btn" type="button" class="rounded-full px-3 py-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Hapus</span>
+                </button>
+                <select id="table-filter-range" aria-label="Filter berdasarkan ukuran input" class="rounded-full bg-light-surface-container-low border border-light-outline-variant py-1.5 pl-3.5 pr-8 font-label text-label-md text-light-on-surface">
+                  <option value="all">Semua n</option>
+                  <option value="medium">n ≥ 10</option>
+                  <option value="large">n ≥ 20</option>
+                </select>
+                <select id="table-filter-winner" aria-label="Filter berdasarkan algoritma" class="rounded-full bg-light-surface-container-low border border-light-outline-variant py-1.5 pl-3.5 pr-8 font-label text-label-md text-light-on-surface">
+                  <option value="all">Keduanya</option>
+                  <option value="iterative">Iteratif</option>
+                  <option value="recursive">Rekursif</option>
+                </select>
+              </div>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                  <th scope="col" class="py-3 pr-4 font-label text-label-md">
+                    <span data-design-text-token="label-md">n</span>
+                  </th>
+                  <th scope="col" class="col-iterative py-3 px-4 font-label text-label-md">
+                    <span data-design-text-token="label-md">Iteratif</span>
+                  </th>
+                  <th scope="col" class="col-recursive py-3 px-4 font-label text-label-md">
+                    <span data-design-text-token="label-md">Rekursif</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md">
+                    <span data-design-text-token="label-md">Rasio</span>
+                  </th>
+                  <th scope="col" class="py-3 pl-4 text-right font-label text-label-md">
+                    <span data-design-text-token="label-md">Lebih Cepat</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody" aria-live="polite" class="divide-y divide-light-outline-variant">
+                <tr id="table-empty-row"><td colspan="5" class="py-6 text-center font-body text-body-md text-light-on-surface-variant">Belum ada hasil benchmark. Pilih n lalu klik Jalankan.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var MAX_RECURSIVE_N = 40;
+      var MAX_INPUT_N = 500;
+      var MIN_N = 1;
+      var REC_BUDGET_MS = 10000;
+      var PHI_BASE = 1.618;
+      var TABLE_CHECKPOINTS = [1, 5, 10, 15, 20, 25, 30, 35, 40];
+      var CHART_BOUNDS = { left: 56, right: 576, top: 24, bottom: 208 };
+
+      var inputN = document.getElementById("input-n");
+      var inputHint = document.getElementById("input-n-hint");
+      var presetChips = document.querySelectorAll(".preset-chip");
+      var algoBtns = document.querySelectorAll(".algo-mode-btn");
+      var algoRecBtn = document.getElementById("algo-recursive-btn");
+      var runBtn = document.getElementById("run-benchmark-btn");
+      var runSpinner = document.getElementById("run-spinner");
+      var runBtnLabel = document.getElementById("run-btn-label");
+      var runStatusText = document.getElementById("run-status-text");
+      var statIter = document.getElementById("stat-iterative-time");
+      var statRec = document.getElementById("stat-recursive-time");
+      var statGap = document.getElementById("stat-speed-gap");
+      var statSpeedBadge = document.getElementById("stat-speed-badge");
+      var tbody = document.getElementById("comparison-tbody");
+      var clearTableBtn = document.getElementById("clear-table-btn");
+      var tableRange = document.getElementById("table-filter-range");
+      var tableWinner = document.getElementById("table-filter-winner");
+      var runtimeTooltip = document.getElementById("runtime-tooltip");
+      var runtimeChartWrap = document.getElementById("runtime-chart-wrap");
+      var runtimeChart = document.getElementById("runtime-chart");
+      var runtimeY = document.getElementById("runtime-y-labels");
+      var runtimeX = document.getElementById("runtime-x-labels");
+      var iterCurve = document.getElementById("curve-iterative");
+      var recCurve = document.getElementById("curve-recursive");
+      var iterPointsGroup = document.getElementById("curve-iterative-points");
+      var recPointsGroup = document.getElementById("curve-recursive-points");
+      var theoOn = document.getElementById("curve-theo-on");
+      var theoO2n = document.getElementById("curve-theo-o2n");
+      var theoOnLabel = document.getElementById("curve-theo-on-label");
+      var theoO2nLabel = document.getElementById("curve-theo-o2n-label");
+      var highlight = document.getElementById("runtime-highlight");
+      var highlightLine = document.getElementById("runtime-highlight-line");
+      var highlightRec = document.getElementById("runtime-highlight-rec");
+      var highlightIter = document.getElementById("runtime-highlight-iter");
+      var emptyHint = document.getElementById("runtime-empty-hint");
+      var tourismSelect = document.getElementById("tourism-category");
+      var tourismArea = document.getElementById("tourism-area");
+      var tourismLine = document.getElementById("tourism-line");
+      var fibArea = document.getElementById("fib-area");
+      var fibLine = document.getElementById("fib-line");
+
+      var activeMode = "both";
+      var running = false;
+      var currentRunToken = 0;
+      var worker = null;
+      var workerUrl = null;
+      var activeBudgetTimer = null;
+      var activeFallbackTimer = null;
+      var activeReject = null;
+
+      var runResults = [];
+      var tableResults = [];
+      var hasRun = false;
+      var lastRunN = 30;
+      var lastChecksum = "";
+      var hoveredN = null;
+      var chartScale = null;
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var TIME_UNITS = ["ns", "µs", "ms", "s"];
+      var TIME_DIVISORS = [1, 1e3, 1e6, 1e9];
+
+      function fibIterative(n) {
+        var a = 0n, b = 1n;
+        for (var i = 0; i < n; i++) {
+          var next = a + b;
+          a = b;
+          b = next;
+        }
+        return a;
+      }
+
+      function fibRecursive(n) {
+        if (n <= 1) return n;
+        return fibRecursive(n - 1) + fibRecursive(n - 2);
+      }
+
+      function fibNumber(k) {
+        var a = 0, b = 1;
+        for (var i = 0; i < k; i++) { var t = a + b; a = b; b = t; }
+        return a;
+      }
+
+      function buildWorkerSource() {
+        return [
+          '"use strict";',
+          "var MAX_RECURSIVE_N = " + MAX_RECURSIVE_N + ";",
+          "function fibIterative(n) {",
+          "  var a = 0n, b = 1n;",
+          "  for (var i = 0; i < n; i++) {",
+          "    var next = a + b;",
+          "    a = b;",
+          "    b = next;",
+          "  }",
+          "  return a;",
+          "}",
+          "function fibRecursive(n) {",
+          "  if (n <= 1) return n;",
+          "  return fibRecursive(n - 1) + fibRecursive(n - 2);",
+          "}",
+          "var checksumIter = 0n;",
+          "var checksumRec = 0;",
+          "function warmUp() {",
+          "  for (var i = 0; i < 3; i++) checksumRec += fibRecursive(25);",
+          "  for (var j = 0; j < 20; j++) checksumIter ^= fibIterative(100);",
+          "}",
+          "function measureIterNs(n) {",
+          "  var reps = 1;",
+          "  while (true) {",
+          "    var t0 = performance.now();",
+          "    for (var i = 0; i < reps; i++) checksumIter ^= fibIterative(n);",
+          "    var dt = performance.now() - t0;",
+          "    if (dt >= 5 || reps >= 16777216) break;",
+          "    reps *= 2;",
+          "  }",
+          "  var samples = [];",
+          "  for (var s = 0; s < 7; s++) {",
+          "    var st0 = performance.now();",
+          "    for (var j = 0; j < reps; j++) checksumIter ^= fibIterative(n);",
+          "    var sdt = performance.now() - st0;",
+          "    while (sdt < 5 && reps < 16777216) {",
+          "      reps *= 2;",
+          "      st0 = performance.now();",
+          "      for (var j2 = 0; j2 < reps; j2++) checksumIter ^= fibIterative(n);",
+          "      sdt = performance.now() - st0;",
+          "    }",
+          "    samples.push((sdt * 1e6) / reps);",
+          "  }",
+          "  samples.sort(function (a, b) { return a - b; });",
+          "  return samples[3];",
+          "}",
+          "function measureRecNs(n) {",
+          "  if (n > MAX_RECURSIVE_N) throw new Error('n > MAX_RECURSIVE_N');",
+          "  var t0 = performance.now();",
+          "  var val = fibRecursive(n);",
+          "  var dt1 = performance.now() - t0;",
+          "  checksumRec += val;",
+          "  var ns;",
+          "  if (dt1 < 500) {",
+          "    var t1 = performance.now();",
+          "    var v2 = fibRecursive(n);",
+          "    var dt2 = performance.now() - t1;",
+          "    checksumRec += v2;",
+          "    var t2 = performance.now();",
+          "    var v3 = fibRecursive(n);",
+          "    var dt3 = performance.now() - t2;",
+          "    checksumRec += v3;",
+          "    var samples = [dt1 * 1e6, dt2 * 1e6, dt3 * 1e6];",
+          "    samples.sort(function (a, b) { return a - b; });",
+          "    ns = samples[1];",
+          "  } else {",
+          "    ns = dt1 * 1e6;",
+          "  }",
+          "  var iterVal = fibIterative(n);",
+          "  var valid = BigInt(val) === iterVal;",
+          "  return { ns: ns, valid: valid, recVal: val, iterValStr: iterVal.toString() };",
+          "}",
+          "self.onmessage = function (e) {",
+          "  var d = e.data;",
+          "  if (d.cmd === 'warmup') {",
+          "    warmUp();",
+          "    self.postMessage({ id: d.id, cmd: 'warmup', checksumRec: checksumRec, checksumIter: checksumIter.toString() });",
+          "  } else if (d.cmd === 'iter') {",
+          "    var ns = measureIterNs(d.n);",
+          "    self.postMessage({ id: d.id, cmd: 'iter', n: d.n, ns: ns, checksumRec: checksumRec, checksumIter: checksumIter.toString() });",
+          "  } else if (d.cmd === 'rec') {",
+          "    var rr = measureRecNs(d.n);",
+          "    self.postMessage({ id: d.id, cmd: 'rec', n: d.n, ns: rr.ns, valid: rr.valid, recVal: rr.recVal, iterValStr: rr.iterValStr, checksumRec: checksumRec, checksumIter: checksumIter.toString() });",
+          "  }",
+          "};"
+        ].join("\n");
+      }
+
+      function createWorkerInstance() {
+        terminateWorker();
+        if (typeof Worker === "undefined" || typeof Blob === "undefined") return null;
+        try {
+          var blob = new Blob([buildWorkerSource()], { type: "application/javascript" });
+          workerUrl = URL.createObjectURL(blob);
+          worker = new Worker(workerUrl);
+          return worker;
+        } catch (e) {
+          terminateWorker();
+          return null;
+        }
+      }
+
+      function terminateWorker() {
+        if (activeBudgetTimer) { clearTimeout(activeBudgetTimer); activeBudgetTimer = null; }
+        if (activeFallbackTimer) { clearTimeout(activeFallbackTimer); activeFallbackTimer = null; }
+        if (worker) { try { worker.terminate(); } catch (e) {} worker = null; }
+        if (workerUrl) { try { URL.revokeObjectURL(workerUrl); } catch (e) {} workerUrl = null; }
+      }
+
+      function cancelActiveWork() {
+        currentRunToken++;
+        terminateWorker();
+        if (activeReject) {
+          var rej = activeReject;
+          activeReject = null;
+          rej(new Error("cancelled"));
+        }
+      }
+
+      function roundToSigFigs(val, sig) {
+        if (val === 0) return 0;
+        var mag = Math.floor(Math.log10(Math.abs(val)));
+        var scale = Math.pow(10, sig - 1 - mag);
+        return Math.round(val * scale) / scale;
+      }
+
+      function getTimeUnitIndex(ns) {
+        if (ns == null || !isFinite(ns) || ns <= 0) return 0;
+        var idx = 0;
+        if (ns >= 1e9) idx = 3;
+        else if (ns >= 1e6) idx = 2;
+        else if (ns >= 1e3) idx = 1;
+        while (idx < TIME_UNITS.length - 1 && roundToSigFigs(ns / TIME_DIVISORS[idx], 3) >= 1000) {
+          idx++;
+        }
+        return idx;
+      }
+
+      function formatTimeNs(ns, forcedUnitIdx) {
+        if (ns == null || !isFinite(ns) || ns < 0) return "—";
+        var idx = forcedUnitIdx != null ? forcedUnitIdx : getTimeUnitIndex(ns);
+        if (ns === 0) return "0 " + TIME_UNITS[idx];
+        var rounded = roundToSigFigs(ns / TIME_DIVISORS[idx], 3);
+        if (forcedUnitIdx == null) {
+          while (rounded >= 1000 && idx < TIME_UNITS.length - 1) {
+            idx++;
+            rounded = roundToSigFigs(ns / TIME_DIVISORS[idx], 3);
+          }
+        }
+        var decimals = 0;
+        if (rounded > 0 && rounded < 100) {
+          var mag = Math.floor(Math.log10(rounded));
+          decimals = Math.max(0, 2 - mag);
+        }
+        var numStr = rounded >= 1000
+          ? Math.round(rounded).toLocaleString("en-US")
+          : rounded.toFixed(decimals);
+        return numStr + " " + TIME_UNITS[idx];
+      }
+
+      function formatRatioValue(r) {
+        if (r == null || !isFinite(r) || r < 0) return "—";
+        if (r >= 1000) return Math.round(r).toLocaleString("en-US") + "x";
+        if (r >= 10) return r.toFixed(1) + "x";
+        return r.toFixed(2) + "x";
+      }
+
+      function formatRatio(iterNs, recNs) {
+        if (iterNs == null || recNs == null || iterNs <= 0) return "—";
+        return formatRatioValue(recNs / iterNs);
+      }
+
+      function winnerLabel(r) {
+        if (!r || r.invalid || r.iterNs == null || r.recNs == null) return "—";
+        var diff = Math.abs(r.iterNs - r.recNs);
+        var base = Math.max(r.iterNs, r.recNs);
+        if (base === 0 || (diff / base) < 0.05) return "Seimbang";
+        return r.iterNs <= r.recNs ? "Iteratif" : "Rekursif";
+      }
+
+      function parseN() {
+        if (inputN.validity && inputN.validity.badInput) return NaN;
+        var raw = inputN.value;
+        if (raw === "") return null;
+        if (!/^\d+$/.test(raw)) return NaN;
+        var n = Number(raw);
+        if (!Number.isSafeInteger(n)) return NaN;
+        return n;
+      }
+
+      function validateInput() {
+        var n = parseN();
+        var msg = "";
+        var ok = true;
+        if (n === null) { ok = false; msg = "Masukkan nilai n."; }
+        else if (isNaN(n)) { ok = false; msg = "n harus bilangan bulat positif."; }
+        else if (n < MIN_N || n > MAX_INPUT_N) { ok = false; msg = "n harus antara 1 dan " + MAX_INPUT_N + "."; }
+
+        if (!ok) {
+          inputHint.textContent = msg;
+          inputHint.className = "font-body text-body-sm text-light-error";
+        } else {
+          inputHint.textContent = "Rekursif dibatasi hingga n ≤ 40; iteratif sampai 500";
+          inputHint.className = "font-body text-body-sm text-light-on-surface-variant";
+        }
+        if (!running) {
+          runBtn.disabled = !ok;
+        }
+        return { ok: ok, n: n };
+      }
+
+      function setActivePreset(val) {
+        var matched = false;
+        presetChips.forEach(function (chip) {
+          var isMatch = Number.isInteger(val) && Number(chip.dataset.preset) === val;
+          if (isMatch) matched = true;
+          chip.setAttribute("aria-pressed", isMatch ? "true" : "false");
+          chip.className = isMatch
+            ? "preset-chip rounded-full bg-frame-dark text-on-frame-dark px-3 py-1 font-label text-label-md transition-colors duration-state-change ease-state-change"
+            : "preset-chip rounded-full bg-light-surface-container-lowest text-light-on-surface px-3 py-1 font-label text-label-md border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change";
+        });
+        return matched;
+      }
+
+      function applyAlgorithmFilter(mode) {
+        activeMode = mode;
+        var showIter = mode === "iterative" || mode === "both";
+        var showRec = mode === "recursive" || mode === "both";
+        document.querySelectorAll(".col-iterative").forEach(function (el) { el.classList.toggle("hidden", !showIter); });
+        document.querySelectorAll(".col-recursive").forEach(function (el) { el.classList.toggle("hidden", !showRec); });
+        renderChart();
+        renderTable();
+        updateStatsFromLast();
+      }
+
+      function syncModeAvailability(n) {
+        var recAllowed = n <= MAX_RECURSIVE_N;
+        algoRecBtn.disabled = !recAllowed;
+        algoRecBtn.className = !recAllowed
+          ? "algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md text-light-on-surface-variant opacity-40 cursor-not-allowed"
+          : (activeMode === "recursive"
+            ? "algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md bg-frame-dark text-on-frame-dark transition-colors duration-state-change ease-state-change"
+            : "algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change ease-state-change");
+        if (!recAllowed && activeMode === "recursive") setMode("iterative");
+      }
+
+      function setMode(mode) {
+        activeMode = mode;
+        algoBtns.forEach(function (b) {
+          var on = b.dataset.mode === mode;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          if (b.disabled) return;
+          b.className = on
+            ? "algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md bg-frame-dark text-on-frame-dark transition-colors duration-state-change ease-state-change"
+            : "algo-mode-btn rounded-full py-1.5 px-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-state-change ease-state-change";
+        });
+        applyAlgorithmFilter(mode);
+      }
+
+      function upsertList(list, n, patch) {
+        var found = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].n === n) { found = list[i]; break; }
+        }
+        if (!found) {
+          found = { n: n, iterNs: null, recNs: null, recStatus: null, invalid: false };
+          list.push(found);
+          list.sort(function (a, b) { return a.n - b.n; });
+        }
+        if (Object.prototype.hasOwnProperty.call(patch, "iterNs")) found.iterNs = patch.iterNs;
+        if (Object.prototype.hasOwnProperty.call(patch, "recNs")) found.recNs = patch.recNs;
+        if (Object.prototype.hasOwnProperty.call(patch, "recStatus")) found.recStatus = patch.recStatus;
+        if (Object.prototype.hasOwnProperty.call(patch, "invalid")) found.invalid = patch.invalid;
+        return found;
+      }
+
+      function findByN(list, n) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].n === n) return list[i];
+        }
+        return null;
+      }
+
+      function syncControlLocks() {
+        runBtn.disabled = false;
+        runBtnLabel.textContent = running ? "Batal" : "Jalankan";
+        runBtn.setAttribute("aria-label", running ? "Menjalankan... Klik untuk batal" : "Jalankan Benchmark");
+        runSpinner.classList.toggle("hidden", !running);
+        runStatusText.classList.toggle("hidden", !running);
+
+        inputN.disabled = running;
+        tableRange.disabled = running;
+        tableWinner.disabled = running;
+        tourismSelect.disabled = running;
+
+        presetChips.forEach(function (c) {
+          c.disabled = running;
+          c.style.pointerEvents = running ? "none" : "";
+          c.style.opacity = running ? "0.6" : "";
+        });
+        algoBtns.forEach(function (b) {
+          b.style.pointerEvents = running ? "none" : "";
+          b.style.opacity = b.disabled ? "0.4" : (running ? "0.6" : "");
+        });
+      }
+
+      function setRunningState(isRunning) {
+        running = isRunning;
+        syncControlLocks();
+      }
+
+      function updateStatsFromLast() {
+        if (!hasRun) {
+          statIter.textContent = "—";
+          statRec.textContent = "—";
+          statGap.textContent = "—";
+          statSpeedBadge.classList.add("hidden");
+          return;
+        }
+        var r = findByN(runResults, lastRunN);
+        var showIter = activeMode === "iterative" || activeMode === "both";
+        var showRec = activeMode === "recursive" || activeMode === "both";
+
+        var iterNs = (r && !r.invalid && showIter) ? r.iterNs : null;
+        var recNs = (r && !r.invalid && showRec && lastRunN <= MAX_RECURSIVE_N) ? r.recNs : null;
+
+        statIter.textContent = iterNs != null ? formatTimeNs(iterNs) : "—";
+
+        if (lastRunN > MAX_RECURSIVE_N) {
+          statRec.textContent = "Dinonaktifkan";
+        } else if (r && r.recStatus === "> 10 s" && showRec) {
+          statRec.textContent = "> 10 s";
+        } else {
+          statRec.textContent = recNs != null ? formatTimeNs(recNs) : "—";
+        }
+
+        if (showIter && showRec && iterNs != null && recNs != null && iterNs > 0) {
+          var ratio = recNs / iterNs;
+          statGap.textContent = formatRatioValue(ratio);
+          statSpeedBadge.classList.remove("hidden");
+          if (ratio > 1.05) {
+            statSpeedBadge.textContent = "Rekursif lebih lambat";
+            statSpeedBadge.className = "font-label text-label-md text-light-error bg-light-error-container px-3 py-1 rounded-full";
+          } else if (ratio < 0.95) {
+            statSpeedBadge.textContent = "Iteratif lebih lambat";
+            statSpeedBadge.className = "font-label text-label-md text-on-pastel-cream bg-light-surface-container-lowest px-3 py-1 rounded-full";
+          } else {
+            statSpeedBadge.textContent = "Seimbang";
+            statSpeedBadge.className = "font-label text-label-md text-on-pastel-cream bg-light-surface-container-lowest px-3 py-1 rounded-full";
+          }
+        } else {
+          statGap.textContent = "—";
+          statSpeedBadge.classList.add("hidden");
+        }
+      }
+
+      function niceCeiling(val) {
+        if (!(val > 0)) return 1000;
+        var target = val * 1.1;
+        var exp = Math.floor(Math.log10(target));
+        var pow10 = Math.pow(10, exp);
+        var norm = target / pow10;
+        var niceNorms = [1.2, 1.6, 2, 2.4, 3.2, 4, 5, 6, 8, 10];
+        var chosen = 10;
+        for (var i = 0; i < niceNorms.length; i++) {
+          if (niceNorms[i] >= norm) { chosen = niceNorms[i]; break; }
+        }
+        return chosen * pow10;
+      }
+
+      function chartPoints() {
+        var showIter = activeMode === "iterative" || activeMode === "both";
+        var showRec = activeMode === "recursive" || activeMode === "both";
+        var pts = [];
+        for (var i = 0; i < runResults.length; i++) {
+          var r = runResults[i];
+          if (r.invalid) continue;
+          if ((showIter && r.iterNs != null) || (showRec && (r.recNs != null || r.recStatus === "> 10 s"))) {
+            pts.push(r);
+          }
+        }
+        pts.sort(function (a, b) { return a.n - b.n; });
+        return pts;
+      }
+
+      function svgEl(tag, attrs) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (var k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, String(attrs[k]));
+        }
+        return el;
+      }
+
+      function smoothSplinePath(coords, padT, padB) {
+        if (coords.length === 0) return "";
+        if (coords.length === 1) {
+          return "M " + coords[0].x.toFixed(2) + " " + coords[0].y.toFixed(2) + " L " + coords[0].x.toFixed(2) + " " + coords[0].y.toFixed(2);
+        }
+        if (coords.length === 2) {
+          return "M " + coords[0].x.toFixed(2) + " " + coords[0].y.toFixed(2) + " L " + coords[1].x.toFixed(2) + " " + coords[1].y.toFixed(2);
+        }
+        var n = coords.length;
+        var dx = [], dy = [], m = [], t = [];
+        for (var i = 0; i < n - 1; i++) {
+          dx[i] = Math.max(0.001, coords[i + 1].x - coords[i].x);
+          dy[i] = coords[i + 1].y - coords[i].y;
+          m[i] = dy[i] / dx[i];
+        }
+        t[0] = m[0];
+        t[n - 1] = m[n - 2];
+        for (var i = 1; i < n - 1; i++) {
+          if (m[i - 1] * m[i] <= 0) {
+            t[i] = 0;
+          } else {
+            var w1 = 2 * dx[i] + dx[i - 1];
+            var w2 = dx[i] + 2 * dx[i - 1];
+            t[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+          }
+        }
+        var d = "M " + coords[0].x.toFixed(2) + " " + coords[0].y.toFixed(2);
+        for (var i = 0; i < n - 1; i++) {
+          var h = dx[i] / 3;
+          var c1x = coords[i].x + h;
+          var c1y = coords[i].y + h * t[i];
+          var c2x = coords[i + 1].x - h;
+          var c2y = coords[i + 1].y - h * t[i + 1];
+          if (padT != null && padB != null) {
+            c1y = Math.max(padT, Math.min(padB, c1y));
+            c2y = Math.max(padT, Math.min(padB, c2y));
+          }
+          d += " C " + c1x.toFixed(2) + " " + c1y.toFixed(2) + ", " +
+            c2x.toFixed(2) + " " + c2y.toFixed(2) + ", " +
+            coords[i + 1].x.toFixed(2) + " " + coords[i + 1].y.toFixed(2);
+        }
+        return d;
+      }
+
+      function renderChart() {
+        var pts = chartPoints();
+        var showIter = activeMode === "iterative" || activeMode === "both";
+        var showRec = activeMode === "recursive" || activeMode === "both";
+        var padL = CHART_BOUNDS.left, padR = CHART_BOUNDS.right, padT = CHART_BOUNDS.top, padB = CHART_BOUNDS.bottom;
+
+        var iterPoints = [];
+        var recPoints = [];
+        for (var i = 0; i < pts.length; i++) {
+          if (showIter && pts[i].iterNs != null) iterPoints.push(pts[i]);
+          if (showRec && pts[i].recNs != null) recPoints.push(pts[i]);
+        }
+
+        if (pts.length === 0) {
+          iterCurve.style.display = "none";
+          recCurve.style.display = "none";
+          theoOn.style.display = "none";
+          theoO2n.style.display = "none";
+          theoOnLabel.style.display = "none";
+          theoO2nLabel.style.display = "none";
+          iterPointsGroup.innerHTML = "";
+          recPointsGroup.innerHTML = "";
+          highlight.style.display = "none";
+          runtimeTooltip.style.display = "none";
+          emptyHint.style.display = "";
+          chartScale = null;
+
+          var idleYLabels = ["1200 ms", "800 ms", "400 ms", "100 ms", "0 ms"];
+          var yTextsIdle = runtimeY.querySelectorAll("text");
+          for (var yi = 0; yi < idleYLabels.length; yi++) {
+            if (yTextsIdle[yi]) yTextsIdle[yi].textContent = idleYLabels[yi];
+          }
+          var idleXLabels = [1, 10, 20, 30, 40];
+          var xTextsIdle = runtimeX.querySelectorAll("text");
+          for (var xi = 0; xi < idleXLabels.length; xi++) {
+            if (xTextsIdle[xi]) {
+              xTextsIdle[xi].textContent = String(idleXLabels[xi]);
+              xTextsIdle[xi].setAttribute("x", String(56 + xi * 130));
+            }
+          }
+          return;
+        }
+
+        var xMin = 1;
+        var xMax = Math.max(1, lastRunN, pts[pts.length - 1].n);
+        var maxVal = 0;
+        for (var m = 0; m < iterPoints.length; m++) {
+          if (iterPoints[m].iterNs > maxVal) maxVal = iterPoints[m].iterNs;
+        }
+        for (var m2 = 0; m2 < recPoints.length; m2++) {
+          if (recPoints[m2].recNs > maxVal) maxVal = recPoints[m2].recNs;
+        }
+        var yMax = niceCeiling(maxVal);
+
+        function xFor(n) {
+          if (xMax === xMin) return (padL + padR) / 2;
+          return padL + ((n - xMin) / (xMax - xMin)) * (padR - padL);
+        }
+        function yFor(ns) {
+          return padB - (ns / yMax) * (padB - padT);
+        }
+        chartScale = { xFor: xFor, yFor: yFor, xMin: xMin, xMax: xMax, lastRecN: recPoints.length ? recPoints[recPoints.length - 1].n : null };
+
+        // Iterative curve + markers (#2170E4)
+        iterPointsGroup.innerHTML = "";
+        if (iterPoints.length > 0) {
+          var iterCoords = [];
+          for (var ic = 0; ic < iterPoints.length; ic++) {
+            var ix = xFor(iterPoints[ic].n);
+            var iy = yFor(iterPoints[ic].iterNs);
+            iterCoords.push({ x: ix, y: iy });
+            iterPointsGroup.appendChild(svgEl("circle", {
+              cx: ix.toFixed(2), cy: iy.toFixed(2), r: "2.5", fill: "#2170E4"
+            }));
+          }
+          iterCurve.setAttribute("d", smoothSplinePath(iterCoords, padT, padB));
+          iterCurve.style.display = "";
+        } else {
+          iterCurve.setAttribute("d", "");
+          iterCurve.style.display = "none";
+        }
+
+        // Recursive curve + markers + end marker (#166534)
+        recPointsGroup.innerHTML = "";
+        if (recPoints.length > 0) {
+          var recCoords = [];
+          for (var rc = 0; rc < recPoints.length; rc++) {
+            var rx = xFor(recPoints[rc].n);
+            var ry = yFor(recPoints[rc].recNs);
+            recCoords.push({ x: rx, y: ry });
+            if (rc < recPoints.length - 1) {
+              recPointsGroup.appendChild(svgEl("circle", {
+                cx: rx.toFixed(2), cy: ry.toFixed(2), r: "2.5", fill: "#166534"
+              }));
+            }
+          }
+          var lastRecCoord = recCoords[recCoords.length - 1];
+          recPointsGroup.appendChild(svgEl("circle", {
+            cx: lastRecCoord.x.toFixed(2), cy: lastRecCoord.y.toFixed(2),
+            r: "4.5", fill: "#166534", stroke: "#FFFFFF", "stroke-width": "2"
+          }));
+          recCurve.setAttribute("d", smoothSplinePath(recCoords, padT, padB));
+          recCurve.style.display = "";
+        } else {
+          recCurve.setAttribute("d", "");
+          recCurve.style.display = "none";
+        }
+
+        // Least-squares fit on ln(time) using only n >= 20 (all points if fewer), per series
+        function fitLinearCoeff(arr) {
+          var eligible = [];
+          for (var a = 0; a < arr.length; a++) {
+            if (arr[a].iterNs > 0 && arr[a].n > 0) eligible.push(arr[a]);
+          }
+          if (eligible.length === 0) return null;
+          var ge20 = eligible.filter(function (p) { return p.n >= 20; });
+          var use = ge20.length > 0 ? ge20 : eligible;
+          var sum = 0;
+          for (var u = 0; u < use.length; u++) {
+            sum += Math.log(use[u].iterNs) - Math.log(use[u].n);
+          }
+          return Math.exp(sum / use.length);
+        }
+
+        function fitExpCoeff(arr) {
+          var eligible = [];
+          for (var a = 0; a < arr.length; a++) {
+            if (arr[a].recNs > 0) eligible.push(arr[a]);
+          }
+          if (eligible.length === 0) return null;
+          var ge20 = eligible.filter(function (p) { return p.n >= 20; });
+          var use = ge20.length > 0 ? ge20 : eligible;
+          var lnBase = Math.log(PHI_BASE);
+          var sum = 0;
+          for (var u = 0; u < use.length; u++) {
+            sum += Math.log(use[u].recNs) - use[u].n * lnBase;
+          }
+          return Math.exp(sum / use.length);
+        }
+
+        var c1 = showIter ? fitLinearCoeff(iterPoints) : null;
+        var c2 = showRec ? fitExpCoeff(recPoints) : null;
+
+        var showTheoOn = c1 != null && isFinite(c1) && xMax > xMin;
+        var showTheoO2n = c2 != null && isFinite(c2) && xMax > xMin;
+
+        if (showTheoOn) {
+          var dOn = "M " + xFor(xMin).toFixed(2) + " " + yFor(c1 * xMin).toFixed(2) +
+            " L " + xFor(xMax).toFixed(2) + " " + yFor(c1 * xMax).toFixed(2);
+          theoOn.setAttribute("d", dOn);
+          theoOn.style.display = "";
+          if (theoOnLabel) {
+            theoOnLabel.style.display = "";
+            var yOnEnd = Math.max(padT + 14, Math.min(padB - 8, yFor(c1 * xMax) - 6));
+            theoOnLabel.setAttribute("x", "548");
+            theoOnLabel.setAttribute("y", yOnEnd.toFixed(1));
+          }
+        } else {
+          theoOn.setAttribute("d", "");
+          theoOn.style.display = "none";
+          if (theoOnLabel) theoOnLabel.style.display = "none";
+        }
+
+        if (showTheoO2n) {
+          var expMaxN = Math.min(xMax, MAX_RECURSIVE_N + 6);
+          var expCoords = [];
+          var expSteps = 32;
+          for (var es = 0; es <= expSteps; es++) {
+            var en = xMin + (es / expSteps) * (expMaxN - xMin);
+            var ev = c2 * Math.pow(PHI_BASE, en);
+            var ey = Math.max(padT - 120, yFor(ev));
+            expCoords.push({ x: xFor(en), y: ey });
+            if (ev > yMax * 1.5 && es > 0) break;
+          }
+          theoO2n.setAttribute("d", smoothSplinePath(expCoords, null, null));
+          theoO2n.style.display = "";
+          if (theoO2nLabel) {
+            theoO2nLabel.style.display = "";
+            var labelN = Math.min(expMaxN, Math.log((yMax * 0.85) / Math.max(1e-12, c2)) / Math.log(PHI_BASE));
+            if (!isFinite(labelN) || labelN < xMin) labelN = expMaxN;
+            var lx = Math.max(padL + 24, Math.min(534, xFor(labelN) - 24));
+            var ly = Math.max(padT + 14, Math.min(padB - 8, yFor(c2 * Math.pow(PHI_BASE, labelN)) + 14));
+            theoO2nLabel.setAttribute("x", lx.toFixed(1));
+            theoO2nLabel.setAttribute("y", ly.toFixed(1));
+          }
+        } else {
+          theoO2n.setAttribute("d", "");
+          theoO2n.style.display = "none";
+          if (theoO2nLabel) theoO2nLabel.style.display = "none";
+        }
+
+        // Y axis labels: ONE unit chosen from yMax
+        var yUnitIdx = getTimeUnitIndex(yMax);
+        var yTicks = [0, 0.25, 0.5, 0.75, 1];
+        var yTexts = runtimeY.querySelectorAll("text");
+        for (var yi2 = 0; yi2 < yTicks.length; yi2++) {
+          var v = yMax * (1 - yTicks[yi2]);
+          if (yTexts[yi2]) yTexts[yi2].textContent = formatTimeNs(v, yUnitIdx);
+        }
+
+        // X axis labels: 5 evenly spaced integer ticks from 1 to Run's n
+        var xTicks = [0, 0.25, 0.5, 0.75, 1];
+        var xTexts = runtimeX.querySelectorAll("text");
+        var prevTick = null;
+        for (var xi2 = 0; xi2 < xTicks.length; xi2++) {
+          var nv = Math.round(xMin + (xMax - xMin) * xTicks[xi2]);
+          var xv = xFor(nv);
+          if (xTexts[xi2]) {
+            if (prevTick === nv) {
+              xTexts[xi2].textContent = "";
+            } else {
+              xTexts[xi2].textContent = String(nv);
+              xTexts[xi2].setAttribute("x", xv.toFixed(2));
+              prevTick = nv;
+            }
+          }
+        }
+
+        emptyHint.style.display = "none";
+        renderHighlight();
+      }
+
+      var highlightState = { visible: false, x: 446, iterY: 202, recY: 154, rafId: null };
+      function applyHighlightCoords(x, iterY, recY, showIterDot, showRecDot) {
+        highlightLine.setAttribute("x1", x.toFixed(2));
+        highlightLine.setAttribute("x2", x.toFixed(2));
+        if (showIterDot) {
+          highlightIter.style.display = "";
+          highlightIter.setAttribute("cx", x.toFixed(2));
+          highlightIter.setAttribute("cy", iterY.toFixed(2));
+        } else {
+          highlightIter.style.display = "none";
+        }
+        if (showRecDot) {
+          highlightRec.style.display = "";
+          highlightRec.setAttribute("cx", x.toFixed(2));
+          highlightRec.setAttribute("cy", recY.toFixed(2));
+        } else {
+          highlightRec.style.display = "none";
+        }
+      }
+
+      function renderHighlight() {
+        if (!chartScale) {
+          highlight.style.display = "none";
+          runtimeTooltip.style.display = "none";
+          return;
+        }
+        var xFor = chartScale.xFor;
+        var yFor = chartScale.yFor;
+        var pts = chartPoints();
+        var showIter = activeMode === "iterative" || activeMode === "both";
+        var showRec = activeMode === "recursive" || activeMode === "both";
+        var targetN = hoveredN != null ? hoveredN : lastRunN;
+        var r = findByN(pts, targetN);
+        if (!r) {
+          r = pts.length ? pts[pts.length - 1] : null;
+        }
+        if (!r) {
+          if (highlightState.rafId) { cancelAnimationFrame(highlightState.rafId); highlightState.rafId = null; }
+          highlightState.visible = false;
+          highlight.style.display = "none";
+          runtimeTooltip.style.display = "none";
+          return;
+        }
+
+        var targetX = xFor(r.n);
+        var showIterDot = showIter && r.iterNs != null;
+        var showRecDot = showRec && r.recNs != null;
+        var targetIterY = showIterDot ? yFor(r.iterNs) : highlightState.iterY;
+        var targetRecY = showRecDot ? yFor(r.recNs) : highlightState.recY;
+        var wasVisible = highlightState.visible;
+        highlightState.visible = true;
+        highlight.style.display = "";
+
+        if (highlightState.rafId) { cancelAnimationFrame(highlightState.rafId); highlightState.rafId = null; }
+        if (prefersReduced || !wasVisible) {
+          highlightState.x = targetX;
+          highlightState.iterY = targetIterY;
+          highlightState.recY = targetRecY;
+          applyHighlightCoords(targetX, targetIterY, targetRecY, showIterDot, showRecDot);
+        } else {
+          var fromX = highlightState.x;
+          var fromIterY = highlightState.iterY;
+          var fromRecY = highlightState.recY;
+          var startTime = performance.now();
+          function stepHL(now) {
+            var p = Math.min(1, (now - startTime) / 140);
+            var e = 1 - Math.pow(1 - p, 3);
+            var cx = fromX + (targetX - fromX) * e;
+            var cyI = fromIterY + (targetIterY - fromIterY) * e;
+            var cyR = fromRecY + (targetRecY - fromRecY) * e;
+            highlightState.x = cx;
+            highlightState.iterY = cyI;
+            highlightState.recY = cyR;
+            applyHighlightCoords(cx, cyI, cyR, showIterDot, showRecDot);
+            if (p < 1) { highlightState.rafId = requestAnimationFrame(stepHL); }
+            else { highlightState.rafId = null; }
+          }
+          highlightState.rafId = requestAnimationFrame(stepHL);
+        }
+
+        var parts = ["n=" + r.n];
+        if (showIterDot) parts.push("Iteratif " + formatTimeNs(r.iterNs));
+        if (showRec && r.recStatus === "> 10 s") {
+          parts.push("Rekursif > 10 s");
+        } else if (showRecDot) {
+          parts.push("Rekursif " + formatTimeNs(r.recNs));
+        }
+        if (lastRunN > MAX_RECURSIVE_N && showRec && chartScale.lastRecN != null && r.n === chartScale.lastRecN) {
+          parts.push("Rekursif tidak dijalankan di atas n = 40 (O(2ⁿ))");
+        }
+        runtimeTooltip.querySelector("span").textContent = parts.join(" · ");
+        runtimeTooltip.style.display = "";
+
+        var topY = CHART_BOUNDS.bottom;
+        if (showIterDot) topY = Math.min(topY, targetIterY);
+        if (showRecDot) topY = Math.min(topY, targetRecY);
+        positionTooltip(targetX, topY);
+      }
+
+      function positionTooltip(svgX, svgY) {
+        var rect = runtimeChart.getBoundingClientRect();
+        var px = (svgX / 600) * rect.width;
+        var py = (svgY / 240) * rect.height;
+        var tw = runtimeTooltip.offsetWidth || 170;
+        var left = Math.max(8, Math.min(Math.max(8, rect.width) - tw - 8, px - tw / 2));
+        var top = Math.max(4, py - (runtimeTooltip.offsetHeight || 30) - 12);
+        runtimeTooltip.style.left = left + "px";
+        runtimeTooltip.style.top = top + "px";
+      }
+
+      function nearestPointByClientX(clientX) {
+        if (!chartScale) return null;
+        var pts = chartPoints();
+        if (pts.length === 0) return null;
+        var rect = runtimeChart.getBoundingClientRect();
+        var svgX = ((clientX - rect.left) / Math.max(1, rect.width)) * 600;
+        var xMin = chartScale.xMin;
+        var xMax = chartScale.xMax;
+        var nGuess = xMax === xMin
+          ? xMin
+          : xMin + ((svgX - CHART_BOUNDS.left) / (CHART_BOUNDS.right - CHART_BOUNDS.left)) * (xMax - xMin);
+        var best = pts[0], bestD = Infinity;
+        for (var i = 0; i < pts.length; i++) {
+          var d = Math.abs(pts[i].n - nGuess);
+          if (d < bestD) { bestD = d; best = pts[i]; }
+        }
+        return best;
+      }
+
+      function showTooltipForResult(r) {
+        if (!r || !chartScale) return;
+        hoveredN = r.n;
+        renderHighlight();
+      }
+
+      function buildRowMarkup(r) {
+        var n = r.n;
+        var iterText = (!r.invalid && r.iterNs != null) ? formatTimeNs(r.iterNs) : "—";
+        var recText = "—";
+        var recColorClass = "text-light-on-surface-variant";
+        if (!r.invalid) {
+          if (r.recStatus === "> 10 s") {
+            recText = "> 10 s";
+            recColorClass = "text-light-error";
+          } else if (r.recNs != null) {
+            recText = formatTimeNs(r.recNs);
+            recColorClass = "text-light-error";
+          }
+        }
+        var ratio = (!r.invalid && r.iterNs != null && r.recNs != null) ? formatRatio(r.iterNs, r.recNs) : "—";
+        var winner = winnerLabel(r);
+        var winnerClass = winner === "Iteratif"
+          ? "bg-success-container text-on-success-container"
+          : (winner === "Rekursif" ? "bg-pastel-mint text-on-pastel-mint" : "bg-light-surface-container text-light-on-surface");
+        return '' +
+          '<td class="py-3.5 pr-4"><div class="flex items-center gap-3">' +
+          '<span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-pastel-lavender text-on-pastel-lavender shrink-0">' +
+          '<span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span></span>' +
+          '<span class="font-label text-label-lg tabular-nums text-light-on-surface" data-design-text-token="label-lg">n = ' + n + '</span></div></td>' +
+          '<td class="col-iterative py-3.5 px-4 font-mono text-mono-md tabular-nums text-light-on-surface"><span data-design-text-token="mono-md">' + iterText + '</span></td>' +
+          '<td class="col-recursive py-3.5 px-4 font-mono text-mono-md tabular-nums ' + recColorClass + '"><span data-design-text-token="mono-md">' + recText + '</span></td>' +
+          '<td class="py-3.5 px-4 font-mono text-mono-md tabular-nums text-light-on-surface"><span data-design-text-token="mono-md">' + ratio + '</span></td>' +
+          '<td class="py-3.5 pl-4 text-right"><span class="inline-flex items-center rounded-full ' + winnerClass + ' px-3 py-1 font-label text-label-md" data-design-text-token="label-md">' + winner + '</span></td>';
+      }
+
+      function applyAlgoColsToTable() {
+        var showIter = activeMode === "iterative" || activeMode === "both";
+        var showRec = activeMode === "recursive" || activeMode === "both";
+        tbody.querySelectorAll(".col-iterative").forEach(function (el) { el.classList.toggle("hidden", !showIter); });
+        tbody.querySelectorAll(".col-recursive").forEach(function (el) { el.classList.toggle("hidden", !showRec); });
+        var thead = tbody.parentElement.querySelector("thead");
+        if (thead) {
+          thead.querySelectorAll(".col-iterative").forEach(function (el) { el.classList.toggle("hidden", !showIter); });
+          thead.querySelectorAll(".col-recursive").forEach(function (el) { el.classList.toggle("hidden", !showRec); });
+        }
+      }
+
+      function renderTable() {
+        var rangeVal = tableRange.value;
+        var winnerVal = tableWinner.value;
+        tbody.innerHTML = "";
+        var visibleCount = 0;
+
+        tableResults.forEach(function (r) {
+          var n = r.n;
+          var winner = winnerLabel(r);
+          var passRange = (rangeVal === "all") || (rangeVal === "medium" && n >= 10) || (rangeVal === "large" && n >= 20);
+          var passWinner = (winnerVal === "all") || (winnerVal === "iterative" && winner === "Iteratif") || (winnerVal === "recursive" && winner === "Rekursif");
+          if (!passRange || !passWinner) return;
+          visibleCount++;
+          var tr = document.createElement("tr");
+          tr.dataset.n = String(n);
+          tr.innerHTML = buildRowMarkup(r);
+          tbody.appendChild(tr);
+        });
+
+        if (visibleCount === 0) {
+          var emptyMsg = tableResults.length === 0
+            ? "Belum ada hasil benchmark. Pilih n lalu klik Jalankan."
+            : "Tidak ada baris yang cocok dengan filter.";
+          var trEmpty = document.createElement("tr");
+          trEmpty.id = "table-empty-row";
+          trEmpty.innerHTML = '<td colspan="5" class="py-6 text-center font-body text-body-md text-light-on-surface-variant">' + emptyMsg + "</td>";
+          tbody.appendChild(trEmpty);
+        }
+        applyAlgoColsToTable();
+      }
+
+      function buildSampleSizes(n) {
+        var sizes = [];
+        var lowMax = Math.min(n, MAX_RECURSIVE_N);
+        for (var i = 1; i <= lowMax; i++) sizes.push(i);
+        if (n > MAX_RECURSIVE_N) {
+          if (n - MAX_RECURSIVE_N < 10) {
+            for (var j = MAX_RECURSIVE_N + 1; j <= n; j++) sizes.push(j);
+          } else {
+            for (var k = 1; k <= 10; k++) {
+              sizes.push(Math.round(MAX_RECURSIVE_N + (k / 10) * (n - MAX_RECURSIVE_N)));
+            }
+          }
+        }
+        return sizes;
+      }
+
+      function buildTableSizeSet(n) {
+        var set = {};
+        for (var i = 0; i < TABLE_CHECKPOINTS.length; i++) {
+          if (TABLE_CHECKPOINTS[i] <= n) set[TABLE_CHECKPOINTS[i]] = true;
+        }
+        set[n] = true;
+        if (n > MAX_RECURSIVE_N) {
+          var all = buildSampleSizes(n);
+          for (var j = 0; j < all.length; j++) {
+            if (all[j] > MAX_RECURSIVE_N) set[all[j]] = true;
+          }
+        }
+        return set;
+      }
+
+      function sendWorkerCmd(w, cmd, payload, runToken, budgetMs) {
+        return new Promise(function (resolve, reject) {
+          if (runToken !== currentRunToken) { reject(new Error("cancelled")); return; }
+          var reqId = runToken + "_" + cmd + "_" + (payload && payload.n != null ? payload.n : "0") + "_" + Math.random();
+          activeReject = reject;
+
+          if (budgetMs > 0) {
+            activeBudgetTimer = setTimeout(function () {
+              activeBudgetTimer = null;
+              if (runToken !== currentRunToken) return;
+              terminateWorker();
+              if (activeReject === reject) activeReject = null;
+              resolve({ timedOut: true });
+            }, budgetMs);
+          }
+
+          w.onmessage = function (e) {
+            if (runToken !== currentRunToken) return;
+            var d = e.data;
+            if (!d || d.id !== reqId) return;
+            if (activeBudgetTimer) { clearTimeout(activeBudgetTimer); activeBudgetTimer = null; }
+            if (activeReject === reject) activeReject = null;
+            lastChecksum = d.checksumIter + ":" + d.checksumRec;
+            resolve(d);
+          };
+
+          w.onerror = function (err) {
+            if (activeBudgetTimer) { clearTimeout(activeBudgetTimer); activeBudgetTimer = null; }
+            if (activeReject === reject) activeReject = null;
+            reject(err || new Error("worker error"));
+          };
+
+          w.postMessage(Object.assign({ id: reqId, cmd: cmd }, payload || {}));
+        });
+      }
+
+      // Main-thread fallback runner (only if Worker cannot be created)
+      function makeFallbackRunner() {
+        var checksumIter = 0n;
+        var checksumRec = 0;
+        function nextTurn(runToken, fn) {
+          return new Promise(function (resolve, reject) {
+            activeReject = reject;
+            activeFallbackTimer = setTimeout(function () {
+              activeFallbackTimer = null;
+              if (runToken !== currentRunToken) {
+                if (activeReject === reject) activeReject = null;
+                reject(new Error("cancelled"));
+                return;
+              }
+              if (activeReject === reject) activeReject = null;
+              try {
+                resolve(fn());
+              } catch (err) {
+                reject(err);
+              }
+            }, 0);
+          });
+        }
+        return {
+          warmup: function (runToken) {
+            return nextTurn(runToken, function () {
+              for (var i = 0; i < 3; i++) checksumRec += fibRecursive(25);
+              for (var j = 0; j < 20; j++) checksumIter ^= fibIterative(100);
+              lastChecksum = checksumIter.toString() + ":" + checksumRec;
+            });
+          },
+          iter: function (runToken, n) {
+            return nextTurn(runToken, function () {
+              var reps = 1;
+              while (true) {
+                var t0 = performance.now();
+                for (var i = 0; i < reps; i++) checksumIter ^= fibIterative(n);
+                var dt = performance.now() - t0;
+                if (dt >= 5 || reps >= 16777216) break;
+                reps *= 2;
+              }
+              var samples = [];
+              for (var s = 0; s < 7; s++) {
+                var st0 = performance.now();
+                for (var j = 0; j < reps; j++) checksumIter ^= fibIterative(n);
+                var sdt = performance.now() - st0;
+                while (sdt < 5 && reps < 16777216) {
+                  reps *= 2;
+                  st0 = performance.now();
+                  for (var j2 = 0; j2 < reps; j2++) checksumIter ^= fibIterative(n);
+                  sdt = performance.now() - st0;
+                }
+                samples.push((sdt * 1e6) / reps);
+              }
+              samples.sort(function (a, b) { return a - b; });
+              lastChecksum = checksumIter.toString() + ":" + checksumRec;
+              return { ns: samples[3] };
+            });
+          },
+          rec: function (runToken, n) {
+            return nextTurn(runToken, function () {
+              if (n > MAX_RECURSIVE_N) throw new Error("n > MAX_RECURSIVE_N");
+              var t0 = performance.now();
+              var val = fibRecursive(n);
+              var dt1 = performance.now() - t0;
+              checksumRec += val;
+              if (dt1 >= REC_BUDGET_MS) {
+                lastChecksum = checksumIter.toString() + ":" + checksumRec;
+                return { timedOut: true };
+              }
+              var ns;
+              if (dt1 < 500) {
+                var t1 = performance.now();
+                var v2 = fibRecursive(n);
+                var dt2 = performance.now() - t1;
+                checksumRec += v2;
+                var t2 = performance.now();
+                var v3 = fibRecursive(n);
+                var dt3 = performance.now() - t2;
+                checksumRec += v3;
+                var samples = [dt1 * 1e6, dt2 * 1e6, dt3 * 1e6];
+                samples.sort(function (a, b) { return a - b; });
+                ns = samples[1];
+              } else {
+                ns = dt1 * 1e6;
+              }
+              var iterVal = fibIterative(n);
+              var valid = BigInt(val) === iterVal;
+              lastChecksum = checksumIter.toString() + ":" + checksumRec;
+              return { ns: ns, valid: valid, recVal: val, iterValStr: iterVal.toString() };
+            });
+          }
+        };
+      }
+
+      async function runBenchmark(n) {
+        var runToken = ++currentRunToken;
+        var mode = activeMode;
+        var runIter = mode === "iterative" || mode === "both";
+        var runRec = mode === "recursive" || mode === "both";
+
+        runResults = [];
+        hasRun = true;
+        lastRunN = n;
+        hoveredN = null;
+        renderChart();
+        updateStatsFromLast();
+
+        var sizes = buildSampleSizes(n);
+        var tableSet = buildTableSizeSet(n);
+        var recStopped = false;
+
+        var activeWorker = createWorkerInstance();
+        var fallback = activeWorker ? null : makeFallbackRunner();
+
+        if (activeWorker) {
+          await sendWorkerCmd(activeWorker, "warmup", null, runToken, 0);
+        } else {
+          await fallback.warmup(runToken);
+        }
+
+        for (var i = 0; i < sizes.length; i++) {
+          if (runToken !== currentRunToken) return;
+          var k = sizes[i];
+          var patch = {};
+          var invalidPoint = false;
+
+          if (runIter) {
+            if (activeWorker) {
+              var iterRes = await sendWorkerCmd(activeWorker, "iter", { n: k }, runToken, 0);
+              if (runToken !== currentRunToken) return;
+              patch.iterNs = iterRes.ns;
+            } else {
+              var iterFb = await fallback.iter(runToken, k);
+              if (runToken !== currentRunToken) return;
+              patch.iterNs = iterFb.ns;
+            }
+          }
+
+          if (runRec && !recStopped && k <= MAX_RECURSIVE_N) {
+            var recRes;
+            if (activeWorker) {
+              recRes = await sendWorkerCmd(activeWorker, "rec", { n: k }, runToken, REC_BUDGET_MS);
+            } else {
+              recRes = await fallback.rec(runToken, k);
+            }
+            if (runToken !== currentRunToken) return;
+
+            if (recRes.timedOut) {
+              recStopped = true;
+              patch.recNs = null;
+              patch.recStatus = "> 10 s";
+              if (activeWorker && runIter && i < sizes.length - 1) {
+                activeWorker = createWorkerInstance();
+                if (activeWorker) {
+                  await sendWorkerCmd(activeWorker, "warmup", null, runToken, 0);
+                } else {
+                  fallback = makeFallbackRunner();
+                  await fallback.warmup(runToken);
+                }
+              }
+            } else if (!recRes.valid) {
+              console.error("Fibonacci mismatch at n=" + k + ": recursive=" + recRes.recVal + ", iterative=" + recRes.iterValStr);
+              invalidPoint = true;
+              patch.invalid = true;
+              patch.iterNs = null;
+              patch.recNs = null;
+            } else {
+              patch.recNs = recRes.ns;
+              patch.recStatus = null;
+              patch.invalid = false;
+            }
+          }
+
+          if (!invalidPoint && !Object.prototype.hasOwnProperty.call(patch, "invalid")) {
+            patch.invalid = false;
+          }
+
+          upsertList(runResults, k, patch);
+          if (tableSet[k]) {
+            upsertList(tableResults, k, patch);
+            renderTable();
+          }
+          renderChart();
+          if (k === n) updateStatsFromLast();
+        }
+
+        if (runToken === currentRunToken) {
+          terminateWorker();
+          updateStatsFromLast();
+        }
+      }
+
+      async function handleRunClick() {
+        if (running) {
+          cancelActiveWork();
+          setRunningState(false);
+          validateInput();
+          renderChart();
+          renderTable();
+          updateStatsFromLast();
+          return;
+        }
+        var v = validateInput();
+        if (!v.ok) return;
+        var n = v.n;
+        setActivePreset(n);
+        syncModeAvailability(n);
+        setRunningState(true);
+        try {
+          await runBenchmark(n);
+        } catch (e) {
+          // cancelled or error
+        } finally {
+          terminateWorker();
+          setRunningState(false);
+          validateInput();
+        }
+      }
+
+      function clearAll() {
+        if (running) {
+          cancelActiveWork();
+          setRunningState(false);
+        }
+        runResults = [];
+        tableResults = [];
+        hasRun = false;
+        hoveredN = null;
+        statIter.textContent = "—";
+        statRec.textContent = "—";
+        statGap.textContent = "—";
+        statSpeedBadge.classList.add("hidden");
+        runtimeTooltip.style.display = "none";
+        renderChart();
+        renderTable();
+        validateInput();
+      }
+
+      // Events
+      runBtn.addEventListener("click", handleRunClick);
+      clearTableBtn.addEventListener("click", clearAll);
+
+      inputN.addEventListener("input", function () {
+        if (running) return;
+        var v = validateInput();
+        if (v.ok) { setActivePreset(v.n); syncModeAvailability(v.n); }
+        else { setActivePreset(NaN); }
+      });
+
+      inputN.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!running) handleRunClick();
+        }
+      });
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (running) return;
+          var n = Number(chip.dataset.preset);
+          inputN.value = String(n);
+          setActivePreset(n);
+          validateInput();
+          syncModeAvailability(n);
+        });
+      });
+
+      algoBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.disabled || running) return;
+          setMode(btn.dataset.mode);
+          validateInput();
+        });
+      });
+
+      tableRange.addEventListener("change", function () {
+        if (running) return;
+        renderTable();
+      });
+
+      tableWinner.addEventListener("change", function () {
+        if (running) return;
+        renderTable();
+      });
+
+      runtimeChartWrap.addEventListener("mousemove", function (e) {
+        var r = nearestPointByClientX(e.clientX);
+        if (r) showTooltipForResult(r);
+      });
+      runtimeChartWrap.addEventListener("mouseleave", function () { /* keep last */ });
+      runtimeChartWrap.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches[0]) {
+          var r = nearestPointByClientX(e.touches[0].clientX);
+          if (r) showTooltipForResult(r);
+        }
+      }, { passive: true });
+
+      // Tourism chart (data: Kaggle aprabowo/indonesia-tourism-destination, tourism_with_id.csv, 437 rows)
+      var tourismSeries = {
+        budaya: {
+          label: "Budaya", total: 117, values: [32,30,22,15,18],
+          area: "M 48.00 20.00 C 114.00 20.00, 114.00 31.00, 180.00 31.00 C 246.00 31.00, 246.00 75.00, 312.00 75.00 C 378.00 75.00, 378.00 113.50, 444.00 113.50 C 510.00 113.50, 510.00 97.00, 576.00 97.00 L 576 196 L 48 196 Z",
+          line: "M 48.00 20.00 C 114.00 20.00, 114.00 31.00, 180.00 31.00 C 246.00 31.00, 246.00 75.00, 312.00 75.00 C 378.00 75.00, 378.00 113.50, 444.00 113.50 C 510.00 113.50, 510.00 97.00, 576.00 97.00",
+          peaks: [[48, 20], [180, 31]]
+        },
+        taman: {
+          label: "Taman Hiburan", total: 135, values: [27,36,39,15,18],
+          area: "M 48.00 74.15 C 114.00 74.15, 114.00 33.54, 180.00 33.54 C 246.00 33.54, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 128.31, 444.00 128.31 C 510.00 128.31, 510.00 114.77, 576.00 114.77 L 576 196 L 48 196 Z",
+          line: "M 48.00 74.15 C 114.00 74.15, 114.00 33.54, 180.00 33.54 C 246.00 33.54, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 128.31, 444.00 128.31 C 510.00 128.31, 510.00 114.77, 576.00 114.77",
+          peaks: [[312, 20], [180, 33.54]]
+        },
+        cagar: {
+          label: "Cagar Alam", total: 106, values: [4,23,54,20,5],
+          area: "M 48.00 182.96 C 114.00 182.96, 114.00 121.04, 180.00 121.04 C 246.00 121.04, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 130.81, 444.00 130.81 C 510.00 130.81, 510.00 179.70, 576.00 179.70 L 576 196 L 48 196 Z",
+          line: "M 48.00 182.96 C 114.00 182.96, 114.00 121.04, 180.00 121.04 C 246.00 121.04, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 130.81, 444.00 130.81 C 510.00 130.81, 510.00 179.70, 576.00 179.70",
+          peaks: [[312, 20], [180, 121.04]]
+        },
+        bahari: {
+          label: "Bahari", total: 47, values: [8,34,0,4,1],
+          area: "M 48.00 154.59 C 114.00 154.59, 114.00 20.00, 180.00 20.00 C 246.00 20.00, 246.00 196.00, 312.00 196.00 C 378.00 196.00, 378.00 175.29, 444.00 175.29 C 510.00 175.29, 510.00 190.82, 576.00 190.82 L 576 196 L 48 196 Z",
+          line: "M 48.00 154.59 C 114.00 154.59, 114.00 20.00, 180.00 20.00 C 246.00 20.00, 246.00 196.00, 312.00 196.00 C 378.00 196.00, 378.00 175.29, 444.00 175.29 C 510.00 175.29, 510.00 190.82, 576.00 190.82",
+          peaks: [[180, 20], [48, 154.59]]
+        },
+        belanja: {
+          label: "Pusat Perbelanjaan", total: 15, values: [10,3,1,0,1],
+          area: "M 48.00 20.00 C 114.00 20.00, 114.00 143.20, 180.00 143.20 C 246.00 143.20, 246.00 178.40, 312.00 178.40 C 378.00 178.40, 378.00 196.00, 444.00 196.00 C 510.00 196.00, 510.00 178.40, 576.00 178.40 L 576 196 L 48 196 Z",
+          line: "M 48.00 20.00 C 114.00 20.00, 114.00 143.20, 180.00 143.20 C 246.00 143.20, 246.00 178.40, 312.00 178.40 C 378.00 178.40, 378.00 196.00, 444.00 196.00 C 510.00 196.00, 510.00 178.40, 576.00 178.40",
+          peaks: [[48, 20], [180, 143.2]]
+        },
+        ibadah: {
+          label: "Tempat Ibadah", total: 17, values: [3,0,8,3,3],
+          area: "M 48.00 130.00 C 114.00 130.00, 114.00 196.00, 180.00 196.00 C 246.00 196.00, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 130.00, 444.00 130.00 C 510.00 130.00, 510.00 130.00, 576.00 130.00 L 576 196 L 48 196 Z",
+          line: "M 48.00 130.00 C 114.00 130.00, 114.00 196.00, 180.00 196.00 C 246.00 196.00, 246.00 20.00, 312.00 20.00 C 378.00 20.00, 378.00 130.00, 444.00 130.00 C 510.00 130.00, 510.00 130.00, 576.00 130.00",
+          peaks: [[312, 20], [48, 130]]
+        }
+      };
+      var tourismPeaks = document.querySelectorAll('#tourism-chart circle');
+      var tourismRafId = null;
+      function extractNums(str) { return (str.match(/-?\d+(\.\d+)?/g) || []).map(Number); }
+      function buildMorphedPath(template, fromNums, toNums, t) {
+        var idx = 0;
+        return template.replace(/-?\d+(\.\d+)?/g, function () {
+          var a = fromNums[idx] != null ? fromNums[idx] : toNums[idx];
+          var b = toNums[idx] != null ? toNums[idx] : a;
+          idx++;
+          return (a + (b - a) * t).toFixed(2);
+        });
+      }
+      function animateTourism(to) {
+        if (tourismRafId) { cancelAnimationFrame(tourismRafId); tourismRafId = null; }
+        var fromLine = tourismLine.getAttribute("d") || to.line;
+        var fromNums = extractNums(fromLine);
+        var toNums = extractNums(to.line);
+        var fromPeaks = Array.prototype.slice.call(tourismPeaks).map(function (c) {
+          return [parseFloat(c.getAttribute("cx")) || 0, parseFloat(c.getAttribute("cy")) || 0];
+        });
+        if (prefersReduced || fromNums.length !== toNums.length) {
+          tourismArea.setAttribute("d", to.area);
+          tourismLine.setAttribute("d", to.line);
+          tourismPeaks.forEach(function (c, i) {
+            if (to.peaks[i]) { c.setAttribute("cx", to.peaks[i][0]); c.setAttribute("cy", to.peaks[i][1]); }
+          });
+          return;
+        }
+        var start = performance.now();
+        function step(now) {
+          var p = Math.min(1, (now - start) / 240);
+          var e = 1 - Math.pow(1 - p, 3);
+          var morphedLine = buildMorphedPath(to.line, fromNums, toNums, e);
+          tourismLine.setAttribute("d", morphedLine);
+          tourismArea.setAttribute("d", morphedLine + " L 576 196 L 48 196 Z");
+          tourismPeaks.forEach(function (c, i) {
+            if (to.peaks[i] && fromPeaks[i]) {
+              c.setAttribute("cx", (fromPeaks[i][0] + (to.peaks[i][0] - fromPeaks[i][0]) * e).toFixed(2));
+              c.setAttribute("cy", (fromPeaks[i][1] + (to.peaks[i][1] - fromPeaks[i][1]) * e).toFixed(2));
+            }
+          });
+          if (p < 1) { tourismRafId = requestAnimationFrame(step); }
+          else { tourismRafId = null; }
+        }
+        tourismRafId = requestAnimationFrame(step);
+      }
+      var tourismNote = document.getElementById("tourism-note");
+      tourismSelect.addEventListener("change", function () {
+        if (running) return;
+        var series = tourismSeries[tourismSelect.value] || tourismSeries.budaya;
+        animateTourism(series);
+        if (tourismNote) {
+          tourismNote.innerHTML = 'Sumber: Kaggle <span class="font-medium">Indonesia Tourism Destination</span> (aprabowo, <code>tourism_with_id.csv</code>, 437 destinasi). ' + series.label + ': ' + series.total + ' destinasi [' + series.values.join(', ') + '] (Jakarta→Surabaya), dinormalisasi; Fibonacci = 1,2,3,5,8.';
+        }
+      });
+
+      function renderFibLine() {
+        var vals = [];
+        for (var k = 1; k <= 12; k++) vals.push(fibNumber(k));
+        var maxV = vals[vals.length - 1] || 1;
+        var pts = [];
+        for (var i = 0; i < vals.length; i++) {
+          var x = 48 + (i / 11) * (576 - 48);
+          var norm = vals[i] / maxV;
+          var y = 196 - norm * (196 - 20);
+          pts.push({ x: x, y: y });
+        }
+        function smoothPath(arr) {
+          if (arr.length === 0) return "";
+          var d = "M " + arr[0].x.toFixed(2) + " " + arr[0].y.toFixed(2);
+          for (var i = 1; i < arr.length; i++) {
+            var p = arr[i - 1], c = arr[i];
+            var mx = ((p.x + c.x) / 2).toFixed(2);
+            d += " C " + mx + " " + p.y.toFixed(2) + ", " + mx + " " + c.y.toFixed(2) + ", " + c.x.toFixed(2) + " " + c.y.toFixed(2);
+          }
+          return d;
+        }
+        var lineD = smoothPath(pts);
+        var areaD = lineD + " L 576 196 L 48 196 Z";
+        fibLine.setAttribute("d", lineD);
+        fibArea.setAttribute("d", areaD);
+      }
+
+      // 3-dot menu + toast
+      var menuEl = null;
+      var toastEl = null;
+      function ensureToast() {
+        if (toastEl) return toastEl;
+        toastEl = document.createElement("div");
+        toastEl.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-frame-dark text-on-frame-dark px-4 py-2 font-label text-label-md tooltip-shadow";
+        toastEl.style.display = "none";
+        toastEl.style.opacity = "0";
+        toastEl.style.transition = prefersReduced ? "none" : "opacity 180ms ease-out";
+        document.body.appendChild(toastEl);
+        return toastEl;
+      }
+      function showToast(msg) {
+        var t = ensureToast();
+        t.textContent = msg;
+        t.style.display = "block";
+        requestAnimationFrame(function () { t.style.opacity = "1"; });
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () {
+          t.style.opacity = "0";
+          setTimeout(function () { t.style.display = "none"; }, prefersReduced ? 0 : 180);
+        }, 1400);
+      }
+      function closeMenu() { if (menuEl && menuEl.parentNode) { menuEl.parentNode.removeChild(menuEl); } menuEl = null; }
+      function openMenu(anchor, valueText) {
+        closeMenu();
+        menuEl = document.createElement("div");
+        menuEl.className = "absolute z-20 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-1 tooltip-shadow";
+        menuEl.style.top = "40px";
+        menuEl.style.right = "0px";
+        menuEl.style.minWidth = "140px";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left rounded-sm px-3 py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low";
+        btn.textContent = "Salin nilai";
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var text = valueText();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { showToast("Nilai disalin"); }, function () { fallbackCopy(text); });
+          } else { fallbackCopy(text); }
+          closeMenu();
+        });
+        menuEl.appendChild(btn);
+        anchor.style.position = "relative";
+        anchor.appendChild(menuEl);
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast("Nilai disalin"); } catch (e) { showToast("Gagal menyalin"); }
+        document.body.removeChild(ta);
+      }
+      function wireCardMenus() {
+        var cards = [
+          { btn: statIter.parentElement.parentElement.querySelector('button[aria-label="Opsi kartu iteratif"]'), get: function () { return statIter.textContent; } },
+          { btn: statRec.parentElement.parentElement.querySelector('button[aria-label="Opsi kartu rekursif"]'), get: function () { return statRec.textContent; } },
+          { btn: statGap.parentElement.parentElement.querySelector('button[aria-label="Opsi kartu selisih kecepatan"]'), get: function () { return statGap.textContent; } }
+        ];
+        cards.forEach(function (item) {
+          if (!item.btn) return;
+          item.btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (running) return;
+            if (menuEl && menuEl.parentNode === item.btn.parentElement) { closeMenu(); return; }
+            openMenu(item.btn.parentElement, item.get);
+          });
+        });
+        document.addEventListener("click", function () { closeMenu(); });
+      }
+
+      // Self-check on load (silent when passing; console.error otherwise)
+      function selfCheck() {
+        try {
+          var checks = [
+            [fibRecursive(10) === 55, "fibRecursive(10) !== 55"],
+            [fibRecursive(20) === 6765, "fibRecursive(20) !== 6765"],
+            [fibRecursive(30) === 832040, "fibRecursive(30) !== 832040"],
+            [fibRecursive(40) === 102334155, "fibRecursive(40) !== 102334155"],
+            [fibIterative(100) === 354224848179261915075n, "fibIterative(100) !== 354224848179261915075n"],
+            [fibIterative(500).toString().length === 105, "fibIterative(500) does not have 105 digits"]
+          ];
+          for (var i = 0; i < checks.length; i++) {
+            if (!checks[i][0]) console.error("Self-check failed:", checks[i][1]);
+          }
+        } catch (e) {
+          console.error("Self-check error:", e);
+        }
+      }
+
+      // Init
+      renderFibLine();
+      wireCardMenus();
+      renderChart();
+      renderTable();
+      updateStatsFromLast();
+      validateInput();
+      setTimeout(selfCheck, 0);
+    })();
+  </script>
+
+</body></html>
